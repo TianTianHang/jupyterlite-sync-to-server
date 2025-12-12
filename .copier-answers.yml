@@ -1,0 +1,15 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v4.5.1
+_src_path: https://github.com/jupyterlab/extension-template
+author_email: a2450804878@hotmail.com
+author_name: tiantian
+has_ai_rules: false
+has_binder: false
+has_settings: false
+kind: frontend
+labextension_name: jupyterlite-sync-to-server
+project_short_description: A JupyterLite extension.
+python_name: jupyterlite_sync_to_server
+repository: ''
+test: true
+

@@ -1,0 +1,13 @@
+{
+  "title": "Remote File Drive Settings",
+  "description": "Settings for the remote file drive backend.",
+  "type": "object",
+  "properties": {
+    "baseUrl": {
+      "type": "string",
+      "default": "",
+      "description": "Base URL of the remote Django file API (e.g., https://api.example.com). If empty, uses current origin."
+    }
+  },
+  "additionalProperties": false
+}
