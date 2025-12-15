@@ -79,6 +79,48 @@ In development mode, you will also need to remove the symlink created by `jupyte
 command. To find its location, you can run `jupyter labextension list` to figure out where the `labextensions`
 folder is located. Then you can remove the symlink named `jupyterlite-sync-to-server` within that folder.
 
+### Configuration for iframe integration
+
+When embedding JupyterLab in an iframe, you can configure the RemoteFileDrive externally through postMessage API:
+
+```javascript
+// In the parent application (the one embedding JupyterLab iframe)
+const iframe = document.getElementById('jupyterlab-iframe');
+
+// Wait for iframe to load
+iframe.addEventListener('load', () => {
+  // Send configuration to the iframe
+  const config = {
+    baseUrl: 'https://your-backend-domain.com',
+    token: 'your-jwt-token-here'
+  };
+
+  // Send configuration to the iframe
+  iframe.contentWindow.postMessage({
+    type: 'SET_JUPYTER_CONFIG',
+    config: config
+  }, '*'); // In production, use specific origin instead of '*'
+});
+
+// Listen for messages from the iframe
+window.addEventListener('message', (event) => {
+  if (event.data.type === 'JUPYTER_READY') {
+    console.log('JupyterLab is ready, sending configuration...');
+
+    // Send configuration to the iframe
+    event.source.postMessage({
+      type: 'SET_JUPYTER_CONFIG',
+      config: {
+        baseUrl: 'https://your-backend-domain.com',
+        token: 'your-jwt-token-here'
+      }
+    }, event.origin);
+  }
+});
+```
+
+The RemoteFileDrive exposes `setToken(token)` and `setBaseUrl(url)` methods that can be used to configure the drive from external applications.
+
 ### Testing the extension
 
 #### Frontend tests

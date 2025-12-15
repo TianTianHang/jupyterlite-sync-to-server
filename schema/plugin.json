@@ -5,8 +5,13 @@
   "properties": {
     "baseUrl": {
       "type": "string",
-      "default": "",
+      "default": "http://localhost:8000",
       "description": "Base URL of the remote Django file API (e.g., https://api.example.com). If empty, uses current origin."
+    },
+    "access": {
+      "type": "string",
+      "default": "",
+      "description": "test use access token"
     }
   },
   "additionalProperties": false
