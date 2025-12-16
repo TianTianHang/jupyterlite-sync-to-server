@@ -98,8 +98,7 @@
     },
     "jupyterlab": {
         "extension": true,
-        "outputDir": "jupyterlite_sync_to_server/labextension",
-        "schemaDir": "schema"
+        "outputDir": "jupyterlite_sync_to_server/labextension"
     },
     "eslintIgnore": [
         "node_modules",
